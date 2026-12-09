@@ -25,8 +25,8 @@ jobs:
           mkdir -p output
           $ANDROID_NDK_HOME/ndk-build \
             NDK_PROJECT_PATH=. \
-            APP_BUILD_SCRIPT=jni/Android.mk \
-            NDK_APPLICATION_MK=jni/Application.mk \
+            APP_BUILD_SCRIPT=Android.mk \
+            NDK_APPLICATION_MK=Application.mk \
             NDK_OUT=build/obj \
             NDK_LIBS_OUT=output
 
