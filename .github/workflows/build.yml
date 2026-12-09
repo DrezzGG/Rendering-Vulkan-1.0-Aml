@@ -1,0 +1,38 @@
+
+name: Build Rendering Vulkan
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r27c
+
+      - name: Build ARM32 and ARM64
+        run: |
+          mkdir -p output
+          $ANDROID_NDK_HOME/ndk-build \
+            NDK_PROJECT_PATH=. \
+            APP_BUILD_SCRIPT=jni/Android.mk \
+            NDK_APPLICATION_MK=jni/Application.mk \
+            NDK_OUT=build/obj \
+            NDK_LIBS_OUT=output
+
+      - name: Upload libraries
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rendering-Vulkan-AML
+          path: o
+          utput/
